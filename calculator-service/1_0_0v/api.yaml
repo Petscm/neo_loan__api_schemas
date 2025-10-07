@@ -1,0 +1,61 @@
+openapi: 3.1.0
+
+info:
+  title: "Calculator REST API"
+  description: "Калькулятор сервиса NeoLoan"
+  contact:
+    name: Igor Petrov
+    url: "https://github.com/IgorPetrovcm"
+  version: "1.0.0"
+
+servers:
+  - url: http://localhost:12801/api/v1
+
+tags:
+  - name: OpenApiCalculatorOffers
+    description: Calculator Offers API
+
+paths:
+  /calculator/offers:
+    description: "Расчет возможных условий кредита"
+    post:
+      operationId: calcOffers
+      tags:
+        - OpenApiCalculatorOffers
+      requestBody:
+        description: "Данные заявки на кредит"
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "models/offers.yaml#/components/schemas/LoanStatementRequest"
+      responses:
+        "201":
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "models/offers.yaml#/components/schemas/LoanOfferResponse"
+
+  /calculator/scoring:
+    description: "Скоринг данных"
+    post:
+      operationId: dataScoring
+      tags:
+        - OpenApiCalculatorOffers
+      requestBody:
+        description: "Данные для скоринга"
+        content:
+          application/json:
+            schema:
+              $ref: "models/scoring.yaml#/components/schemas/ScoringDataRequest"
+      responses:
+        "201":
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: "models/scoring.yaml#/components/schemas/CreditResponse"
