@@ -27,9 +27,7 @@ paths:
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: "models/offers.yaml#/components/schemas/LoanStatementRequest"
+              $ref: "models/offers.yaml#/components/schemas/LoanStatementRequest"
       responses:
         "201":
           description: "Created"
